@@ -1,0 +1,17 @@
+{
+  "id": "AVDWITNESS1",
+  "title": "WITNESS — OrbisOS Thin Client (Experimental)",
+  "version": "1.1.0-orbisos-exp",
+  "publisher": "La Vie Tech LTD via AVD Studios",
+  "target_firmware": "14.00-14.42 (El Nino / kstuff / ShadowMount Plus)",
+  "status": "UNTESTED_ON_HARDWARE",
+  "mode": "thin_client_lan",
+  "memory_budget_mb": {
+    "webview_heap_cap": 64,
+    "audio_buffer_cap": 8,
+    "total_orbisos_footprint": 72,
+    "local_llm_weights_in_orbisos": 0
+  },
+  "default_companion_port": 8788,
+  "notes": "Zero local LLM weights loaded in OrbisOS RAM to prevent OOM crashes and kernel panics alongside commercial PS5 games."
+}

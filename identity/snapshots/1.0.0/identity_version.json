@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "current_version": "1.0.0",
+  "created_at": "2026-12-27T08:50:00Z",
+  "lineage": [
+    {
+      "version": "1.0.0",
+      "timestamp": "2026-12-27T08:50:00Z",
+      "author": "La Vie Tech LTD / AVD Studios",
+      "source": "bootstrap_spec",
+      "note": "Initial portable WITNESS CORE baseline prepared for PS5 embodiment. Original instance export not supplied in workspace."
+    }
+  ],
+  "snapshot_dir": "snapshots"
+}

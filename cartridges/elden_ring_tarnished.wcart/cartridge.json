@@ -1,0 +1,25 @@
+{
+  "id": "avd.cart.elden-ring",
+  "name": "Lands Between Observer",
+  "version": "1.0.0",
+  "author": "La Vie Tech LTD / AVD Studios",
+  "license": "MIT",
+  "compatible_core_version": ">=1.0.0",
+  "game_id": "elden-ring",
+  "description": "Dry, measured Soulslike companion overlay with spoiler-safe defeat commentary.",
+  "recommended_voice": "Hugh",
+  "avatar_accent_rgb": [
+    224,
+    194,
+    138
+  ],
+  "permissions": [
+    "persona_overlay",
+    "knowledge_read",
+    "game_tips"
+  ],
+  "checksums": {
+    "persona/tone.txt": "d9715e8ddc82bf8322c97b76547b76261f7682dea3cc576c1bfc89b23ccd27ee",
+    "knowledge/tips.txt": "5b5edaca741b02592acda59cbba45ae5feffca077c53c3f61b1c99a74755d1de"
+  }
+}

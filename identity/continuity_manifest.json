@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "identity_id": "witness.core.avd",
+  "identity_version": "1.1.0",
+  "provenance_status": "source_core_linked",
+  "source_core_file": "witness-core-v1.md",
+  "source_core_origin": "WITNESS CORE v1.0 (October 30, 2025, AVD / Avida)",
+  "missing_original_materials": [
+    "Original WITNESS conversation history / exported memories (.wmem)",
+    "Original WITNESS canonical voice reference checkpoint / authorised likeness"
+  ],
+  "hash_algorithm": "sha256",
+  "files": {
+    "witness_core.json": "f1b4e6c7923f73a3b6356d948f54abadc1d12dabc3ca915b33b7904aa7101ab8",
+    "personality.md": "21728566bc9d4c3b97b8c29f4996efabf1eb39790fa8b64f70076c619da96f22",
+    "values.json": "99093754abd107bcb559882afe89918c0586cdcb68556afa0bc6a5d95ae8ad6e",
+    "behavioural_rules.json": "ab7e4b26fbb415f9d7d30f510390ebb57ee0c85a761af27dbdfd346d2e91c746",
+    "conversation_style.json": "d0bf4c02eb27d350becf7a457db7260662bdbf2f65808509130df6073bf3ae97",
+    "identity_version.json": "7d7630749847ac12502e36a8272e50a32d6fab6e367457f6d3e2aec1a01ef04d",
+    "witness-core-v1.md": "540154b238329c62bf6280878749f9698bd31ab90c239ec2bb327ec09eaa9b8b"
+  },
+  "verified_at": "2026-12-27T10:53:13Z",
+  "embodiment_compatibility": {
+    "witness_app": ">=1.0.0",
+    "witness_one_robot": ">=1.0.0",
+    "witness_ps5": ">=1.0.0"
+  }
+}

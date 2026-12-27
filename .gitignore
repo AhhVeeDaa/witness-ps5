@@ -1,0 +1,32 @@
+# Runtime & user memory data (never commit personal SQLite DB/WAL files)
+data/*.db
+data/*.db-shm
+data/*.db-wal
+data/*.wmem.json
+
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# macOS & editor artifacts
+.DS_Store
+*.swp
+*.swo
+
+# Generated staging directories & large binary release archives
+distribution/WITNESS_PS5_USB/
+distribution/WITNESS_PS5_BD_STAGING/
+distribution/*.iso
+distribution/*.tar.gz
+distribution/RELEASE_SHA256SUMS.txt
+*.iso
+*.tar.gz
+RELEASE_SHA256SUMS.txt
+
+# Optional local model / voice weight downloads
+models/*.gguf
+models/*.bin
+voice/*.onnx
+voice/*.wav

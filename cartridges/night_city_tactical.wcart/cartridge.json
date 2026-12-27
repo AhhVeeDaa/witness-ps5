@@ -1,0 +1,25 @@
+{
+  "id": "avd.cart.cyberpunk",
+  "name": "Night City Tactical",
+  "version": "1.0.0",
+  "author": "La Vie Tech LTD / AVD Studios",
+  "license": "MIT",
+  "compatible_core_version": ">=1.0.0",
+  "game_id": "cyberpunk-2077",
+  "description": "Crisp tactical RPG overlay without tired neon clich\u00e9s.",
+  "recommended_voice": "Delia",
+  "avatar_accent_rgb": [
+    126,
+    214,
+    198
+  ],
+  "permissions": [
+    "persona_overlay",
+    "knowledge_read",
+    "game_tips"
+  ],
+  "checksums": {
+    "persona/tone.txt": "59043eb613867526942d34e8cbdb1a0e7c9b8fb0d55b15909236d695f55d977b",
+    "knowledge/tips.txt": "ee752e51e6cf99c16e7d7148aa21080a205fcd5b7f3cb44884c95ce1567e33a0"
+  }
+}

@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WITNESS — The Portable Intelligence | AVD Studios</title>
+  <link rel="icon" type="image/png" href="/assets/brand/favicon.png">
+  <link rel="apple-touch-icon" href="/assets/brand/witness_icon_512.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="ambient-layer" aria-hidden="true"></div>
+  <div class="grain-layer" aria-hidden="true"></div>
+
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="monolith-mark" aria-hidden="true">
+          <img src="/assets/brand/witness_kanji_cyan.png" alt="" width="24" height="20">
+        </div>
+        <div class="brand-text">
+          <span class="brand-kicker">LA VIE TECH LTD · AVD STUDIOS</span>
+          <span class="brand-name">WITNESS <span class="brand-edition">PS5 EMBODIMENT</span></span>
+        </div>
+      </div>
+
+      <div class="telemetry-strip" role="status" aria-live="polite">
+        <span class="pill pill-offline" id="pill-offline" title="Network egress is locked OFF by policy">
+          <span class="dot"></span> OFFLINE
+        </span>
+        <button type="button" class="pill pill-btn" id="pill-mic" title="Click to toggle microphone permission & live listening">
+          <span class="dot"></span> <span id="pill-mic-label">MIC OFF</span>
+        </button>
+        <span class="pill" id="pill-identity" title="WITNESS CORE SHA-256 integrity">
+          <span class="dot"></span> <span id="pill-identity-label">CORE SEALED</span>
+        </span>
+        <span class="pill pill-pad" id="pill-gamepad" title="DualSense / Gamepad API">
+          <span class="dot"></span> <span id="pill-gamepad-label">PAD READY</span>
+        </span>
+        <div class="mode-switch" role="group" aria-label="Operating Mode">
+          <button type="button" class="mode-btn is-active" data-mode="face_to_face">Face-to-Face</button>
+          <button type="button" class="mode-btn" data-mode="game_copilot">Co-Pilot</button>
+        </div>
+        <button type="button" class="tv-toggle-btn" id="btn-tv-mode" aria-pressed="false" title="Toggle PS5 10-Foot TV Mode (Options / T)">TV</button>
+        <span class="clock tabular" id="header-clock">00:00</span>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <nav class="rail" aria-label="Primary sections">
+        <button type="button" class="nav-btn is-active" data-view="presence" title="Presence (1)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+          <span>Presence</span>
+          <kbd>1</kbd>
+        </button>
+        <button type="button" class="nav-btn" data-view="memory" title="Memory Vault (2)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg>
+          <span>Memory</span>
+          <kbd>2</kbd>
+        </button>
+        <button type="button" class="nav-btn" data-view="game" title="Game Context (3)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="7" width="18" height="10" rx="5"/><path d="M8 10v4M6 12h4M15.5 11h.01M17.5 13h.01"/></svg>
+          <span>Game Bay</span>
+          <kbd>3</kbd>
+        </button>
+        <button type="button" class="nav-btn" data-view="cartridges" title="Persona Cartridges (4)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4h10l2 2v14H6z"/><path d="M9 9h6M9 13h6"/></svg>
+          <span>Cartridges</span>
+          <kbd>4</kbd>
+        </button>
+        <button type="button" class="nav-btn" data-view="identity" title="WITNESS CORE (5)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 4v6c0 4-3 7-7 8-4-1-7-4-7-8V7z"/><path d="M9.5 12l1.8 1.8L15 10"/></svg>
+          <span>Identity</span>
+          <kbd>5</kbd>
+        </button>
+        <button type="button" class="nav-btn" data-view="system" title="System, Voice & Benchmarks (6)">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
+          <span>System</span>
+          <kbd>6</kbd>
+        </button>
+
+        <div class="rail-footer">
+          <div class="rail-meta">
+            <span class="meta-label">SUBSTRATE</span>
+            <span class="meta-value" id="rail-model">loading…</span>
+          </div>
+          <div class="rail-meta">
+            <span class="meta-label">CARTRIDGE</span>
+            <span class="meta-value" id="rail-cartridge">Base Core</span>
+          </div>
+          <div class="hint-strip">
+            <span>L1/R1 Nav</span>
+            <span>ESC Interrupt</span>
+          </div>
+        </div>
+      </nav>
+
+      <main class="stage">
+        <section class="view is-active" id="view-presence" aria-label="WITNESS Presence">
+          <div class="presence-grid">
+            <div class="avatar-chamber">
+              <div class="chamber-head">
+                <div>
+                  <span class="eyebrow">ACTIVE STATE</span>
+                  <h2 class="state-title" id="expr-label">Neutral</h2>
+                </div>
+                <div class="chamber-badges">
+                  <span class="chip" id="badge-game">No live game</span>
+                  <span class="chip chip-subtle" id="badge-duplex">Half-Duplex · Barge-In</span>
+                </div>
+              </div>
+
+              <div class="avatar-stage" id="avatar-stage">
+                <canvas class="persona-gl" id="persona-gl" aria-label="WITNESS WebGL 2.5D animated persona" hidden></canvas>
+                <div class="persona-rig" id="persona-rig" aria-label="WITNESS photoreal animated persona">
+                  <img class="persona-frame is-base" id="pf-neutral" src="/assets/avatar/neutral.jpg" alt="WITNESS" decoding="sync">
+                  <img class="persona-frame" id="pf-listening" src="/assets/avatar/listening.jpg" alt="" aria-hidden="true" decoding="sync">
+                  <img class="persona-frame" id="pf-thinking" src="/assets/avatar/thinking.jpg" alt="" aria-hidden="true" decoding="sync">
+                  <img class="persona-frame" id="pf-amused" src="/assets/avatar/amused.jpg" alt="" aria-hidden="true" decoding="sync">
+                  <img class="persona-frame" id="pf-skeptical" src="/assets/avatar/skeptical.jpg" alt="" aria-hidden="true" decoding="sync">
+                  <img class="persona-frame" id="pf-blink" src="/assets/avatar/blink.jpg" alt="" aria-hidden="true" decoding="sync">
+                  <img class="persona-frame" id="pf-speaking" src="/assets/avatar/speaking_a.jpg" alt="" aria-hidden="true" decoding="sync">
+                </div>
+                <div class="persona-vignette" aria-hidden="true"></div>
+                <div class="persona-tint" id="persona-tint" aria-hidden="true"></div>
+                <div class="persona-hud">
+                  <span class="live-badge" id="live-badge"><span class="dot"></span> <span id="live-badge-text">PRESENT</span></span>
+                  <div class="voice-bars" id="voice-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                </div>
+                <div class="dualsense-bar" id="dualsense-bar" title="Synced DualSense lightbar preview"></div>
+              </div>
+
+              <div class="presence-telemetry">
+                <div class="metric-cell">
+                  <span class="meta-label">LATENCY</span>
+                  <span class="metric-num tabular" id="m-latency">—</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="meta-label">SPEED</span>
+                  <span class="metric-num tabular" id="m-tps">—</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="meta-label">MEMORIES</span>
+                  <span class="metric-num tabular" id="m-memories">0</span>
+                </div>
+                <div class="metric-cell">
+                  <span class="meta-label">CUT-INS</span>
+                  <span class="metric-num tabular" id="m-interrupts">0</span>
+                </div>
+              </div>
+
+              <div class="expression-tester" aria-label="Expression test controls">
+                <span class="meta-label">EXPRESSION</span>
+                <div class="expr-pills" id="expr-pills"></div>
+              </div>
+            </div>
+
+            <div class="dialogue-panel">
+              <div class="panel-head">
+                <div class="presence-brand-lockup">
+                  <img class="presence-kanji" src="/assets/brand/witness_kanji_cyan.png" alt="見" width="34" height="28">
+                  <div>
+                    <h1 class="view-heading">WITNESS</h1>
+                    <p class="view-sub">見 (To See / To Witness) — One intelligence. Many embodiments.</p>
+                  </div>
+                </div>
+                <div class="head-actions">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-autospeak" aria-pressed="true">Voice: On</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-interrupt" title="Interrupt speech (Esc)">Interrupt</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-session">Clear</button>
+                </div>
+              </div>
+
+              <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
+
+              <div class="composer-wrap">
+                <div class="composer-toggles">
+                  <label class="toggle-chip">
+                    <input type="checkbox" id="chk-think">
+                    <span>Deep reasoning</span>
+                  </label>
+                  <label class="toggle-chip" id="vision-upload-label" title="Requires Screen Vision permission in System → Privacy">
+                    <input type="file" id="file-screenshot" accept="image/*" hidden>
+                    <span id="vision-attach-text">Attach Screenshot</span>
+                  </label>
+                  <span class="chip chip-subtle" id="attached-img-chip" hidden>
+                    Image staged <button type="button" class="link-btn" id="btn-clear-img">×</button>
+                  </span>
+                </div>
+                <form class="composer" id="chat-form">
+                  <button type="button" class="icon-btn" id="btn-mic" title="Push to talk (requires mic permission)" aria-label="Push to talk">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                  </button>
+                  <textarea id="chat-input" rows="1" placeholder="Speak to WITNESS…" autocomplete="off"></textarea>
+                  <button type="submit" class="btn btn-primary" id="btn-send">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-memory" aria-label="Memory Vault">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">LAYER 2–5 · PORTABLE SQLITE VAULT</span>
+              <h2 class="view-heading">Memory Vault</h2>
+              <p class="view-sub">Every stored entry carries provenance, confidence, and user confirmation status. Core identity is never overwritten here.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="btn-export-mem">Export .wmem</button>
+              <label class="btn btn-ghost">
+                Import .wmem
+                <input type="file" id="file-import-mem" accept=".json,.wmem" hidden>
+              </label>
+              <button type="button" class="btn btn-primary" id="btn-toggle-add-mem">+ Add Memory</button>
+            </div>
+          </div>
+
+          <form class="card add-mem-form" id="add-mem-form" hidden>
+            <div class="form-grid">
+              <label class="field span-2">
+                <span>Memory content</span>
+                <textarea id="mem-content" rows="2" placeholder="Something WITNESS should remember accurately across embodiments…" required></textarea>
+              </label>
+              <label class="field">
+                <span>Tier</span>
+                <select id="mem-tier">
+                  <option value="long_term">Long-Term User Memory</option>
+                  <option value="episodic">Episodic Memory</option>
+                  <option value="game_session">Game / Session Memory</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Category</span>
+                <select id="mem-category">
+                  <option value="preference">Preference</option>
+                  <option value="episodic">Episodic</option>
+                  <option value="game_history">Game History</option>
+                  <option value="inside_joke">Inside Joke</option>
+                  <option value="project">Ongoing Project</option>
+                  <option value="interest">Recurring Interest</option>
+                  <option value="cross_device_sync">Cross-Device Sync</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Sensitivity</span>
+                <select id="mem-sensitivity">
+                  <option value="normal">Normal</option>
+                  <option value="pinned">Pinned (Always Recalled)</option>
+                  <option value="private">Private</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>Tags (comma-separated)</span>
+                <input type="text" id="mem-tags" placeholder="ps5, elden-ring, style">
+              </label>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="btn-cancel-add-mem">Cancel</button>
+              <button type="submit" class="btn btn-primary">Save Confirmed Memory</button>
+            </div>
+          </form>
+
+          <div class="toolbar">
+            <div class="filter-pills" id="mem-tier-filters">
+              <button type="button" class="filter-btn is-active" data-tier="">All</button>
+              <button type="button" class="filter-btn" data-tier="long_term">Long-Term</button>
+              <button type="button" class="filter-btn" data-tier="episodic">Episodic</button>
+              <button type="button" class="filter-btn" data-tier="game_session">Game</button>
+              <button type="button" class="filter-btn" data-tier="ephemeral">Ephemeral</button>
+            </div>
+            <input type="search" class="search-input" id="mem-search" placeholder="Filter by text or tag…">
+          </div>
+
+          <div class="memory-list" id="memory-list"></div>
+        </section>
+
+        <section class="view" id="view-game" aria-label="Game Context Bay">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">HONEST AWARENESS · NO SIMULATED TELEMETRY</span>
+              <h2 class="view-heading">Game Co-Pilot Bay</h2>
+              <p class="view-sub">WITNESS never claims to see your screen or read OrbisOS memory unless an authorised source is active. Select or report context explicitly below.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="btn-clear-game">Clear Context</button>
+            </div>
+          </div>
+
+          <div class="game-layout">
+            <div class="card">
+              <div class="card-head">
+                <h3>Known Title Profiles</h3>
+                <span class="chip chip-subtle" id="game-source-badge">source: none</span>
+              </div>
+              <div class="profile-grid" id="game-profiles"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head"><h3>Session Controls</h3></div>
+              <div class="stack">
+                <div class="control-row">
+                  <div>
+                    <strong>Spoiler Protection</strong>
+                    <p class="muted">Restricts unprompted plot hints and story reveals.</p>
+                  </div>
+                  <select id="sel-spoiler" class="compact-select">
+                    <option value="strict">Strict</option>
+                    <option value="gentle">Gentle</option>
+                    <option value="off">Off</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <div>
+                    <strong>Quiet Mode</strong>
+                    <p class="muted">Enforces 1-line cap or silence during intense play.</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-quiet-mode" aria-pressed="false">Off</button>
+                </div>
+
+                <div class="event-buttons">
+                  <button type="button" class="btn btn-ghost" id="btn-log-defeat">Record Defeat (<span id="cnt-defeats" class="tabular">0</span>)</button>
+                  <button type="button" class="btn btn-ghost" id="btn-log-trophy">Record Trophy (<span id="cnt-trophies" class="tabular">0</span>)</button>
+                </div>
+
+                <label class="field">
+                  <span>Manual session note</span>
+                  <input type="text" id="game-note" placeholder="e.g., Stuck on phase 2 — keep it short">
+                </label>
+                <button type="button" class="btn btn-primary" id="btn-save-game-note">Update Context Note</button>
+
+                <div class="divider"></div>
+                <div class="card-head">
+                  <h4>DualSense Bridge</h4>
+                  <span class="chip chip-subtle" id="ds-backend-badge">simulated</span>
+                </div>
+                <p class="muted" id="ds-hw-summary">Checking DualSense Bluetooth/USB status…</p>
+                <div class="event-buttons">
+                  <button type="button" class="btn btn-primary btn-sm" id="btn-ds-webhid">Pair Lightbar (WebHID)</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-ds-rumble">Test Rumble</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-ds-rgb="0,229,255">Witness Cyan</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-ds-rgb="126,214,198">Listen Teal</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-ds-rgb="232,204,148">Gold</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-ds-ack">Haptic Ack</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card span-2 ds-lab-card">
+              <div class="card-head">
+                <div>
+                  <h3>DualSense Live Input Lab</h3>
+                  <p class="muted">Press any button, squeeze L2/R2, or tilt Right Stick (moves WITNESS gaze live).</p>
+                </div>
+                <span class="chip chip-subtle" id="ds-hid-badge">WebHID: Standby</span>
+              </div>
+              <div class="ds-lab-layout">
+                <svg id="ds-visualizer" class="ds-svg" viewBox="0 0 420 220" role="img" aria-label="DualSense live input visualizer">
+                  <path class="ds-body" d="M108,58 C128,44 156,42 210,42 C264,42 292,44 312,58 C344,82 374,154 366,184 C358,208 326,204 304,174 C288,152 276,138 250,138 L170,138 C144,138 132,152 116,174 C94,204 62,208 54,184 C46,154 76,82 108,58 Z"/>
+                  <rect data-ds-btn="l2" class="ds-btn" x="88" y="34" width="46" height="10" rx="5"/>
+                  <rect data-ds-btn="r2" class="ds-btn" x="286" y="34" width="46" height="10" rx="5"/>
+                  <rect data-ds-btn="l1" class="ds-btn" x="82" y="48" width="56" height="10" rx="5"/>
+                  <rect data-ds-btn="r1" class="ds-btn" x="282" y="48" width="56" height="10" rx="5"/>
+                  <rect data-ds-btn="touchpad" class="ds-touchpad" x="152" y="54" width="116" height="52" rx="10"/>
+                  <image href="/assets/brand/witness_kanji_cyan.png" x="193" y="65" width="34" height="28" opacity="0.55" pointer-events="none"/>
+                  <line class="ds-lightbar-svg" id="ds-svg-lightbar-l" x1="154" y1="60" x2="154" y2="100"/>
+                  <line class="ds-lightbar-svg" id="ds-svg-lightbar-r" x1="266" y1="60" x2="266" y2="100"/>
+                  <rect data-ds-btn="create" class="ds-btn" x="134" y="64" width="10" height="18" rx="5"/>
+                  <rect data-ds-btn="options" class="ds-btn" x="276" y="64" width="10" height="18" rx="5"/>
+                  <circle data-ds-btn="ps" class="ds-btn" cx="210" cy="122" r="9"/>
+                  <g class="ds-dpad">
+                    <rect data-ds-btn="up" class="ds-btn" x="108" y="76" width="16" height="18" rx="3"/>
+                    <rect data-ds-btn="down" class="ds-btn" x="108" y="108" width="16" height="18" rx="3"/>
+                    <rect data-ds-btn="left" class="ds-btn" x="92" y="92" width="18" height="16" rx="3"/>
+                    <rect data-ds-btn="right" class="ds-btn" x="122" y="92" width="18" height="16" rx="3"/>
+                  </g>
+                  <g class="ds-face">
+                    <circle data-ds-btn="triangle" class="ds-btn" cx="304" cy="79" r="9"/>
+                    <circle data-ds-btn="circle" class="ds-btn" cx="322" cy="97" r="9"/>
+                    <circle data-ds-btn="cross" class="ds-btn" cx="304" cy="115" r="9"/>
+                    <circle data-ds-btn="square" class="ds-btn" cx="286" cy="97" r="9"/>
+                  </g>
+                  <circle class="ds-stick-well" cx="164" cy="122" r="21"/>
+                  <circle class="ds-stick-well" cx="256" cy="122" r="21"/>
+                  <g id="ds-stick-left"><circle data-ds-btn="l3" class="ds-btn ds-stick" cx="164" cy="122" r="14"/></g>
+                  <g id="ds-stick-right"><circle data-ds-btn="r3" class="ds-btn ds-stick" cx="256" cy="122" r="14"/></g>
+                </svg>
+                <div class="ds-metrics">
+                  <div class="ds-trigger-row">
+                    <span>L2</span>
+                    <div class="budget-bar"><div class="budget-fill" id="ds-l2-fill" style="width:0%"></div></div>
+                    <span>R2</span>
+                    <div class="budget-bar"><div class="budget-fill" id="ds-r2-fill" style="width:0%"></div></div>
+                  </div>
+                  <pre class="code-box tabular" id="ds-live-readout">Press any button on your Bluetooth DualSense controller to activate Web Gamepad.</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-cartridges" aria-label="Persona Cartridges">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">.WCART EXTENSION FORMAT · SANDBOXED</span>
+              <h2 class="view-heading">Persona Cartridges</h2>
+              <p class="view-sub">Cartridges add tone overlays, specialist knowledge, voice hints, or avatar accents. They cannot replace WITNESS CORE or bypass privacy locks.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="btn-eject-cartridge">Eject Active</button>
+              <button type="button" class="btn btn-primary" id="btn-refresh-cartridges">Rescan Bay</button>
+            </div>
+          </div>
+          <div class="cartridge-grid" id="cartridge-grid"></div>
+        </section>
+
+        <section class="view" id="view-identity" aria-label="WITNESS Identity Core">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">AVD IS THE SYSTEM · WITNESS IS THE IDENTITY</span>
+              <h2 class="view-heading">WITNESS CORE</h2>
+              <p class="view-sub">Immutable identity manifest, values, behavioural boundaries, SHA-256 verification, and version snapshots independent of whichever LLM is running.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="btn-verify-identity">Verify SHA-256</button>
+              <button type="button" class="btn btn-primary" id="btn-snapshot-identity">Create Snapshot</button>
+            </div>
+          </div>
+
+          <div class="identity-grid">
+            <div class="card span-2 identity-hero">
+              <div class="hero-glow" aria-hidden="true"></div>
+              <img class="hero-kanji" src="/assets/brand/witness_kanji_cyan.png" alt="見 — To See / To Witness">
+              <div class="hero-copy">
+                <span class="hero-kicker">LA VIE TECH LTD · AVD STUDIOS</span>
+                <h3 class="hero-title">WITNESS</h3>
+                <p class="hero-sub">AVD CONTINUITY &bull; OFFLINE-FIRST PS5 EMBODIMENT</p>
+                <p class="hero-caption">見 (To See / To Witness) — Identity before model. Governed agency. Offline intelligence.</p>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Four Embodiments</h3>
+              <div class="embodiment-list" id="embodiment-list"></div>
+            </div>
+            <div class="card">
+              <div class="card-head">
+                <h3>Integrity &amp; Provenance</h3>
+                <span class="chip" id="id-verify-chip">pending</span>
+              </div>
+              <div id="identity-provenance" class="stack"></div>
+            </div>
+            <div class="card span-2">
+              <h3>Core Values &amp; Refusals</h3>
+              <div class="values-grid" id="values-grid"></div>
+            </div>
+            <div class="card span-2">
+              <div class="card-head">
+                <h3>3D &amp; Engine Assets</h3>
+                <span class="chip chip-subtle">Blender 5.3 · UE 5.9 Ready</span>
+              </div>
+              <div class="event-buttons">
+                <a class="btn btn-ghost btn-sm" href="/assets/avatar/witness_bust.glb" download="witness_bust.glb">Download witness_bust.glb (1.8 MB)</a>
+                <a class="btn btn-ghost btn-sm" href="/assets/avatar/depth.png" target="_blank" rel="noopener">Inspect depth.png</a>
+                <a class="btn btn-ghost btn-sm" href="/assets/avatar/blender_studio_preview.png" target="_blank" rel="noopener">Blender Studio Render</a>
+                <a class="btn btn-ghost btn-sm" href="/assets/brand/witness_kanji_cyan.png" download="witness_kanji_cyan.png">見 Cyan Logo</a>
+                <a class="btn btn-ghost btn-sm" href="/assets/brand/witness_kanji_dark.png" download="witness_kanji_dark.png">見 Dark Logo</a>
+                <a class="btn btn-ghost btn-sm" href="/assets/brand/witness_banner.png" download="witness_banner.png">Official Banner</a>
+              </div>
+            </div>
+            <div class="card span-2">
+              <h3>Version Snapshots &amp; Rollback</h3>
+              <div class="snapshot-list" id="snapshot-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-system" aria-label="System Console">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">LOCAL RUNTIME · ZERO TELEMETRY</span>
+              <h2 class="view-heading">System Console</h2>
+              <p class="view-sub">Manage swappable models, neural voice synthesis, hardware permissions, PS5 feasibility budgets, benchmarks, and audit trails.</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-ghost" id="btn-extra-memory" aria-pressed="false" title="Expand KV context window 4K → 8K (disable if console approaches OOM)">Extra Memory: Off</button>
+              <button type="button" class="btn btn-ghost" id="btn-unload-model">Unload LLM</button>
+              <button type="button" class="btn btn-primary" id="btn-run-benchmark">Run Live Benchmark</button>
+              <button type="button" class="btn btn-danger" id="btn-quit-witness" title="Release weights, flush SQLite WAL, and exit cleanly">Quit</button>
+            </div>
+          </div>
+
+          <div class="system-grid">
+            <div class="card">
+              <div class="card-head">
+                <h3>Model Substrate</h3>
+                <span class="chip chip-subtle" id="sys-active-backend">loading</span>
+              </div>
+              <div id="model-list" class="stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Privacy &amp; Hardware Permissions</h3>
+                <span class="chip chip-ok">Offline Locked</span>
+              </div>
+              <div id="permission-list" class="stack"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>Voice Pipeline</h3>
+                <span class="chip chip-subtle">Phonon Local TTS</span>
+              </div>
+              <div class="stack">
+                <label class="field">
+                  <span>Active Voice (TTS)</span>
+                  <select id="sel-voice"></select>
+                </label>
+                <label class="field">
+                  <span>Microphone Input</span>
+                  <select id="sel-mic-device">
+                    <option value="">System Default (grant mic first)</option>
+                  </select>
+                </label>
+                <div class="event-buttons">
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-test-voice">Speak Test Line</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-mics">Scan Audio Inputs</button>
+                </div>
+                <p class="muted" id="mic-hw-note">Bluetooth DualSense does not expose its built-in mic on macOS/Linux — plug it in via USB-C for pad audio, or use your MacBook Pro Microphone.</p>
+                <p class="muted" id="voice-note"></p>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h3>PS5 Memory Budget Hypotheses</h3>
+                <span class="chip chip-subtle">Benchmark Pending</span>
+              </div>
+              <div id="budget-panel" class="stack"></div>
+            </div>
+
+            <div class="card span-2">
+              <div class="card-head">
+                <h3>Live Benchmark Output</h3>
+                <span class="muted">Real measured host timings</span>
+              </div>
+              <pre class="code-box tabular" id="benchmark-output">Click "Run Live Benchmark" to measure identity verification, SQLite read/write/recall, and active LLM inference.</pre>
+            </div>
+
+            <div class="card span-2">
+              <div class="card-head">
+                <h3>Security &amp; Action Audit Log</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-audit">Refresh</button>
+              </div>
+              <div class="audit-table-wrap">
+                <table class="audit-table">
+                  <thead>
+                    <tr><th>Time</th><th>Actor</th><th>Action</th><th>Target</th><th>Outcome</th></tr>
+                  </thead>
+                  <tbody id="audit-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <footer class="ps-footer-bar" aria-label="PlayStation DualSense button prompts">
+      <span><kbd class="ps-glyph">L1</kbd><kbd class="ps-glyph">R1</kbd> Views</span>
+      <span><kbd class="ps-glyph">D-Pad</kbd> Move</span>
+      <span><kbd class="ps-glyph">×</kbd> Select</span>
+      <span><kbd class="ps-glyph">○</kbd> Presence</span>
+      <span><kbd class="ps-glyph">□</kbd> Mode</span>
+      <span><kbd class="ps-glyph">△</kbd> Interrupt</span>
+      <span><kbd class="ps-glyph">R-Stick</kbd> Gaze</span>
+      <span><kbd class="ps-glyph">Options</kbd> TV Mode</span>
+      <span><kbd class="ps-glyph">Touchpad</kbd> Voice</span>
+    </footer>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="/persona-gl.js"></script>
+  <script src="/dualsense.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
